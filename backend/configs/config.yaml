@@ -1,0 +1,13 @@
+# Live feed configuration.
+# Binance public streams require no API key.
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+interval: "1m"          # 1m, 5m, 15m, 1h, ...
+buffer_capacity: 1024    # candles kept in memory per symbol
+
+forecast:
+  default_model: chronos_bolt   # chronos_bolt | naive | arima
+  default_horizon: 12           # steps ahead
+  chronos_repo: amazon/chronos-bolt-small
+  arima_order: [2, 1, 2]        # (p, d, q) for the ARIMA baseline
